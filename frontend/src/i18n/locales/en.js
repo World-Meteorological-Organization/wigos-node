@@ -2,9 +2,10 @@
 // keys; a missing key falls back to this file.
 export default {
   app: {
-    title: "WMDR Station Record Builder",
-    subtitle: "Fill in station metadata and generate a WMDRv2 conformant record.",
+    title: "Demo WIGOS Node",
+    subtitle: "Fill in station metadata to create and publish WMDRv2 records.",
     logout: "Log out",
+    logoutUser: "Log out {user}",
     loading: "Loading…",
   },
   nav: {
@@ -42,7 +43,7 @@ export default {
     // a change to the responses themselves.
     backend: {
       recordNotObject: "The record must be a JSON object.",
-      invalidRecord: "The record is not valid against the WMDR2 schema.",
+      invalidRecord: "The record is not valid WMDR2.",
       wsiInUse: "WIGOS identifier '{wsi}' is already in use in another station.",
       wsiInUseAdditional: "WIGOS identifier '{wsi}' is already in use in the additional identifiers of another station.",
       stationNotFound: "Station {station} not found.",
@@ -103,8 +104,8 @@ export default {
     columnName: "Name",
     columnPublishing: "Publishing",
     edit: "Edit",
+    view: "View",
     selectAria: "Select {name}",
-    noPermission: "You don't have permission to edit this station",
   },
   selection: {
     region: "Selected stations",
@@ -126,6 +127,9 @@ export default {
     linksHint: "A link to this record on this node is added automatically.",
     map: "Map",
     geojsonPreview: "GeoJSON preview",
+    copy: "Copy to clipboard",
+    copied: "Copied",
+    copyPreview: "Copy GeoJSON preview",
     schemaValid: "Valid against the WMDR2 schema.",
     schemaInvalid: "Not yet valid against the WMDR2 schema:",
     save: "Save WMDR record",
@@ -278,6 +282,7 @@ export default {
   objectArray: {
     newItem: "New {item}",
     itemNumber: "{item} {index}",
+    details: "Details",
     editDetails: "Edit details",
     expand: "Expand",
     minimize: "Minimize",

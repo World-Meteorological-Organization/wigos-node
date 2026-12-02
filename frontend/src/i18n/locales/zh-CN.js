@@ -1,9 +1,10 @@
 // 简体中文（zh-CN）。键与 en.js 一一对应，缺键时回退英文。
 export default {
   app: {
-    title: "WMDR 台站记录构建器",
-    subtitle: "填写台站元数据，生成符合 WIGOS 规范的 GeoJSON 记录。",
+    title: "WIGOS 节点演示",
+    subtitle: "填写台站元数据，创建并发布 WMDRv2 记录。",
     logout: "退出登录",
+    logoutUser: "退出登录 {user}",
     loading: "加载中…",
   },
   nav: {
@@ -38,7 +39,7 @@ export default {
     // 后端 `detail` 里会出现的文案，见 i18n/backendMessages.js。
     backend: {
       recordNotObject: "记录必须是一个 JSON 对象。",
-      invalidRecord: "记录不符合 WMDR2 schema。",
+      invalidRecord: "记录不是有效的 WMDR2 记录。",
       wsiInUse: "WIGOS 标识符「{wsi}」已被其他台站使用。",
       wsiInUseAdditional: "WIGOS 标识符「{wsi}」已出现在其他台站的附加标识中。",
       stationNotFound: "未找到台站 {station}。",
@@ -100,7 +101,7 @@ export default {
     columnPublishing: "发布",
     edit: "编辑",
     selectAria: "选择 {name}",
-    noPermission: "您没有编辑该台站的权限",
+    view: "查看",
   },
   selection: {
     region: "已选台站",
@@ -122,6 +123,9 @@ export default {
     linksHint: "将自动添加指向本节点该记录的链接。",
     map: "地图",
     geojsonPreview: "GeoJSON 预览",
+    copy: "复制到剪贴板",
+    copied: "已复制",
+    copyPreview: "复制 GeoJSON 预览",
     schemaValid: "符合 WMDR2 schema。",
     schemaInvalid: "尚不符合 WMDR2 schema：",
     save: "保存 WMDR 记录",
@@ -273,6 +277,7 @@ export default {
   objectArray: {
     newItem: "新建{item}",
     itemNumber: "{item} {index}",
+    details: "详情",
     editDetails: "编辑详情",
     expand: "展开",
     minimize: "收起",

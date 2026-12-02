@@ -36,7 +36,7 @@ describe("useLocale", () => {
     expect(selected.value).toBe("en");
     expect(active.value).toBe("en");
     expect(pending.value).toBeNull();
-    expect(translate("app.title")).toBe("WMDR Station Record Builder");
+    expect(translate("app.title")).toBe("Demo WIGOS Node");
   });
 
   it("switches the whole UI to Chinese and remembers the choice", () => {
@@ -46,7 +46,7 @@ describe("useLocale", () => {
     expect(pending.value).toBeNull();
     // The vue-i18n instance is what components read through useI18n().
     expect(i18n.global.locale.value).toBe("zh-CN");
-    expect(translate("app.title")).toBe("WMDR 台站记录构建器");
+    expect(translate("app.title")).toBe("WIGOS 节点演示");
     expect(store.get("wigos.locale")).toBe("zh-CN");
   });
 
@@ -57,7 +57,7 @@ describe("useLocale", () => {
     expect(active.value).toBe("en");
     expect(pending.value).toBe("Français");
     expect(i18n.global.locale.value).toBe("en");
-    expect(translate("app.title")).toBe("WMDR Station Record Builder");
+    expect(translate("app.title")).toBe("Demo WIGOS Node");
     // And both the tag and the notice are translatable themselves.
     expect(translate("locale.pending")).toBe("(to be developed)");
     expect(translate("locale.pendingNotice", { language: "Français" })).toContain("Français");

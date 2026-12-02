@@ -54,7 +54,7 @@ export async function getStationByWsi(wsi) {
   const res = await fetch(`${API_URL}/api/wmdrv2/wsi/${encodeURIComponent(wsi)}`);
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
-    throw new Error(data.detail || `API request failed: ${res.status}`);
+    throw new Error(backendMessage(data.detail) || translate("api.requestFailed", { status: res.status }));
   }
   return data;
 }

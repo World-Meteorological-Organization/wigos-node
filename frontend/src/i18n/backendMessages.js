@@ -19,7 +19,7 @@ const RULES = [
     key: "api.backend.recordNotObject",
   },
   {
-    re: /^The record is not valid against the WMDR2 schema\.$/,
+    re: /^The record is not valid WMDR2\.$/,
     key: "api.backend.invalidRecord",
   },
   {

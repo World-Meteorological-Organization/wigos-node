@@ -16,7 +16,7 @@ describe("backendMessage", () => {
     expect(backendMessage("Station 3 not found")).toBe("未找到台站 3。");
     expect(backendMessage("Station 3 not found.")).toBe("未找到台站 3。");
     expect(backendMessage("Invalid username or password.")).toBe("用户名或密码不正确。");
-    expect(backendMessage("The record is not valid against the WMDR2 schema.")).toBe("记录不符合 WMDR2 schema。");
+    expect(backendMessage("The record is not valid WMDR2.")).toBe("记录不是有效的 WMDR2 记录。");
     expect(backendMessage("Provide one or more numeric station_id parameters.")).toBe(
       "请至少提供一个数字型 station_id 参数。"
     );

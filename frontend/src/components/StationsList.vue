@@ -1,5 +1,6 @@
 <script setup>
 import { computed, onUnmounted, ref } from "vue";
+import { useI18n } from "vue-i18n";
 import { listMyStations, readLink } from "../api";
 import PublicationStatusChip from "./PublicationStatusChip.vue";
 import StationsMap from "./StationsMap.vue";
@@ -10,12 +11,14 @@ import SelectionBar from "./SelectionBar.vue";
 const selected = defineModel("selected", { type: Set, required: true });
 const emit = defineEmits(["new", "edit", "batch", "changed"]);
 
-const HEADERS = [
-  { title: "WIGOS identifier", key: "wsi", cellProps: { class: "text-no-wrap" } },
-  { title: "Name", key: "name" },
-  { title: "Publishing", key: "publishing", sortable: false },
+const { t } = useI18n();
+
+const headers = computed(() => [
+  { title: t("list.columnWsi"), key: "wsi", cellProps: { class: "text-no-wrap" } },
+  { title: t("list.columnName"), key: "name" },
+  { title: t("list.columnPublishing"), key: "publishing", sortable: false },
   { title: "", key: "actions", sortable: false, align: "end" },
-];
+]);
 
 const stations = ref([]);
 const loadState = ref({ status: "loading" });
@@ -68,13 +71,13 @@ const rowProps = ({ item }) => ({ class: selectedIds.value.includes(item.station
 <template>
   <v-card class="pa-4 pa-sm-6">
     <div class="list-header">
-      <h3>My stations</h3>
-      <v-btn color="primary" prepend-icon="mdi-plus" @click="emit('new')">New station</v-btn>
+      <h3>{{ t("list.title") }}</h3>
+      <v-btn color="primary" prepend-icon="mdi-plus" @click="emit('new')">{{ t("list.newStation") }}</v-btn>
     </div>
 
-    <p v-if="loadState.status === 'loading'">Loading stations...</p>
-    <v-alert v-if="loadState.status === 'error'" type="error" variant="tonal">Error: {{ loadState.error }}</v-alert>
-    <p v-if="loadState.status === 'success' && stations.length === 0">No stations saved yet.</p>
+    <p v-if="loadState.status === 'loading'">{{ t("list.loading") }}</p>
+    <v-alert v-if="loadState.status === 'error'" type="error" variant="tonal">{{ t("common.error", { message: loadState.error }) }}</v-alert>
+    <p v-if="loadState.status === 'success' && stations.length === 0">{{ t("list.empty") }}</p>
 
     <template v-if="stations.length > 0">
       <StationsMap :stations="stations" />
@@ -87,7 +90,7 @@ const rowProps = ({ item }) => ({ class: selectedIds.value.includes(item.station
         @batch="emit('batch', selectedIds)"
       />
       <v-data-table
-        :headers="HEADERS"
+        :headers="headers"
         :items="stations"
         item-value="station_id"
         show-select
@@ -101,7 +104,7 @@ const rowProps = ({ item }) => ({ class: selectedIds.value.includes(item.station
         <template #[`item.data-table-select`]="{ item, internalItem, isSelected, toggleSelect }">
           <v-checkbox-btn
             :model-value="isSelected(internalItem)"
-            :aria-label="`Select ${item.name || item.wsi}`"
+            :aria-label="t('list.selectAria', { name: item.name || item.wsi })"
             @update:model-value="toggleSelect(internalItem)"
           />
         </template>
@@ -110,8 +113,8 @@ const rowProps = ({ item }) => ({ class: selectedIds.value.includes(item.station
         </template>
         <template #[`item.actions`]="{ item }">
           <div class="d-flex ga-2">
-            <v-btn variant="tonal" color="secondary" size="small" @click="emit('edit', item.station_id)">Edit</v-btn>
-            <v-btn variant="tonal" color="grey-darken-1" size="small" :href="readLink(item.wsi)">View</v-btn>
+            <v-btn variant="tonal" color="secondary" size="small" @click="emit('edit', item.station_id)">{{ t("list.edit") }}</v-btn>
+            <v-btn variant="tonal" color="grey-darken-1" size="small" :href="readLink(item.wsi)">{{ t("list.view") }}</v-btn>
           </div>
         </template>
       </v-data-table>
